@@ -4,6 +4,19 @@ This describes the interface used by this reference implementation. Confirm your
 Chert account's current onboarding settings before deploying. Example identifiers,
 hosts, and credentials below are placeholders.
 
+## Inbound FaceTime with LiveKit
+
+When a caller rings a provisioned line configured for Bring Your Own Room (BYOR),
+the [Chert FaceTime API](https://chert.dev/facetime) sends `call.incoming` to your
+webhook. The [reference receiver](../src/chert_reference_agent/service.py) waits
+for its [LiveKit adapter](../src/chert_reference_agent/livekit_adapter.py) to
+create an isolated room in your LiveKit project and publish the reference
+agent's test media. To accept, the receiver returns the LiveKit URL, a separate
+room-scoped token for Chert's bridge, and the agent's participant identity.
+If preparation cannot finish within the decision deadline, it declines. See
+[Chert's inbound BYOR guide](https://docs.trychert.com/facetime/bring-your-own-room#inbound-flow)
+for the line configuration and full call flow.
+
 ## Request
 
 Chert sends JSON in an HTTPS POST to the webhook route you register:
